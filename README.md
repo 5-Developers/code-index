@@ -47,77 +47,83 @@ dropped (prompt hooks, embeddings).
 ## Requirements
 
 - Claude Code
-- Rust 1.85 or later (the crate uses the 2024 edition)
-- Node.js and git, used by `setup.sh` and the eval runner
+- macOS or Linux, on Apple silicon, Intel or ARM. There is no Windows build.
+- To build from source instead of downloading: Rust 1.85 or later. The eval runner also needs Node.js and git.
 
 ## Quick start
 
-1. Clone this repo anywhere on your machine:
+1. Install the binary:
 
    ```bash
-   git clone https://github.com/5-Developers/code-index.git
+   curl -fsSL https://raw.githubusercontent.com/5-Developers/code-index/main/install.sh | sh
    ```
 
-2. In the repo you want indexed, create `.claude/code-index.toml`. The quickest start is to copy
-   [starter.toml](starter.toml), which has generic word groups and fingerprints, and add your projects to it. For a
-   repo that is one package:
+   This downloads the latest release for your machine into `~/.local/bin` and checks its checksum. Set
+   `CODE_INDEX_DIR` for another folder.
 
-   ```toml
-   exclude = ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/*.d.ts"]
-
-   [[project]]
-   name = "site"
-   root = "."
-   include = ["src/**"]
-   ```
-
-   For a monorepo, list each package. `imports` names the projects a package can import from, and `package` is the
-   name it is imported by:
-
-   ```toml
-   exclude = ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/*.d.ts"]
-
-   [[project]]
-   name = "app"
-   root = "packages/app"
-   include = ["src/**"]
-   imports = ["shared"]
-
-   [[project]]
-   name = "backend"
-   root = "packages/backend"
-   include = ["src/**"]
-   imports = ["shared"]
-
-   [[project]]
-   name = "shared"
-   root = "packages/shared"
-   include = ["src/**"]
-   package = "@acme/shared"
-   ```
-
-3. Add `.claude/code-index/` to that repo's `.gitignore`. The index and its logs live there, and each checkout builds
-   its own.
-
-4. From that repo, run:
+2. In the repo you want indexed, write a first config and wire it in:
 
    ```bash
-   /path/to/code-index/setup.sh
+   code-index init
+   code-index setup
    ```
 
-   This builds the binary, indexes the repo and writes the hooks into `.claude/settings.local.json`, keeping any
-   other hooks already there.
+   `init` writes `.claude/code-index.toml` from [starter.toml](starter.toml) with the repo as one project. `setup`
+   indexes the repo and writes the hooks into `.claude/settings.local.json`, keeping any other hooks already there.
+   It also adds `.claude/code-index/` to `.git/info/exclude`, since the index and its logs live there.
 
-5. Start a new Claude Code session in that repo. To check the index by hand:
+3. Start a new Claude Code session in that repo. To check the index by hand:
 
    ```bash
-   /path/to/code-index/target/release/code-index search format currency
+   code-index search format currency
    ```
 
-The hooks call the binary where it was built, so every checkout and worktree shares one build. If the binary is
-missing, the hooks exit 0 and say nothing.
+For a monorepo, edit the config between `init` and `setup`: see [Projects](#projects). After any later change to the
+config, run `code-index index`.
+
+The hooks call the binary where it is installed, so every checkout and worktree shares it. If the binary is missing,
+the hooks exit 0 and say nothing. To update, run the install line again.
 
 To turn it off for a session without unwiring it, set `CODE_INDEX_OFF=1` in the environment.
+
+### Building from source
+
+Clone this repo and, from the repo you want indexed, run `/path/to/code-index/setup.sh`. It builds the binary with
+cargo and then does what `code-index setup` does, with the hooks pointing at the build.
+
+### Projects
+
+`init` writes a config for a repo that is one package:
+
+```toml
+[[project]]
+name = "site"
+root = "."
+include = ["src/**"]
+```
+
+For a monorepo, list each package instead. `imports` names the projects a package can import from, and `package` is
+the name it is imported by:
+
+```toml
+[[project]]
+name = "app"
+root = "packages/app"
+include = ["src/**"]
+imports = ["shared"]
+
+[[project]]
+name = "backend"
+root = "packages/backend"
+include = ["src/**"]
+imports = ["shared"]
+
+[[project]]
+name = "shared"
+root = "packages/shared"
+include = ["src/**"]
+package = "@acme/shared"
+```
 
 ## Configuration
 
@@ -192,6 +198,8 @@ Run them from inside the indexed repo.
 
 | Command | What it does |
 |---|---|
+| `init` | Writes a first `.claude/code-index.toml` for the current folder, from the starter config. |
+| `setup` | Indexes the repo and writes the hooks into `.claude/settings.local.json`. |
 | `index [--file <path>] [--fetch]` | Builds or refreshes `.claude/code-index/index.db`, and the index of each [linked repo](#linked-repos). Unchanged files are skipped by mtime, then by hash. `--fetch` fetches the linked git repos again. |
 | `search [--for <file>] <words>` | Finds indexed functions, hooks and classes by what they do, from their names, doc comments, parameter names and the bodies of short functions. `--for` names the file being written, so code it can import comes first and every result says whether it can be imported. |
 | `query [--project <name>] [--code] <text>` | Shows what a prompt, or with `--code` a piece of code, would be pointed to, with every candidate and its score. Useful when tuning the config. |
@@ -205,7 +213,7 @@ Run them from inside the indexed repo.
 
 ### Hooks
 
-`setup.sh` wires these in `.claude/settings.local.json`, which is local to your machine and not committed:
+`code-index setup` wires these in `.claude/settings.local.json`, which is local to your machine and not committed:
 
 | Event | Matcher | What happens |
 |---|---|---|
@@ -347,7 +355,7 @@ session cannot typecheck or run tests. `--workdir` names another checkout folder
   pointer to another package can name code that needs a deep import or is not reachable.
 - **Linked repos are not part of the answer to a text search.** The pointers after an empty `grep` come from this
   repo only.
-- **Hooks are per machine.** Each developer runs `setup.sh` once.
+- **Hooks are per machine.** Each developer installs the binary and runs `code-index setup` once.
 - **The results above are single runs** on three repos. Linked repos have not been benchmarked.
 
 ## Development

@@ -634,3 +634,26 @@ fn a_link_needs_a_path_or_a_git_url_and_a_name_of_its_own() {
         "linked shop: the name is already used"
     );
 }
+
+#[test]
+fn setup_adds_its_hooks_beside_the_ones_already_there_and_replaces_its_own() {
+    let before = serde_json::json!({
+        "model": "opus",
+        "hooks": {"PreToolUse": [
+            {"matcher": "Bash", "hooks": [{"type": "command", "command": "lint.sh"}]},
+            {"matcher": "Edit", "hooks": [{"type": "command", "command": "/old/code-index hook"}]},
+        ]},
+    });
+    let after = crate::setup::with_hooks(before, "/new/code-index");
+    assert_eq!(after["model"], "opus");
+    let pre = after["hooks"]["PreToolUse"].as_array().unwrap();
+    assert_eq!(pre.len(), 2);
+    assert_eq!(pre[0]["hooks"][0]["command"], "lint.sh");
+    assert_eq!(pre[1]["matcher"], "Edit|Write|MultiEdit");
+    assert_eq!(
+        pre[1]["hooks"][0]["command"],
+        "b='/new/code-index'; [ -x \"$b\" ] || exit 0; exec \"$b\" hook"
+    );
+    assert_eq!(after["hooks"]["SessionStart"][0]["hooks"][0]["timeout"], 10);
+    assert_eq!(crate::setup::with_hooks(after.clone(), "/new/code-index"), after);
+}

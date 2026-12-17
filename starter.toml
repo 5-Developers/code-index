@@ -1,4 +1,4 @@
-# A starting config for code-index: copy it to .claude/code-index.toml in the repo to index and add the projects.
+# A starting config for code-index. `code-index init` writes it to .claude/code-index.toml with one project added.
 # Nothing here is specific to one codebase. Add [concepts.domain] groups and [[domain]] modules for your own terms.
 #
 # [[project]]

@@ -9,6 +9,7 @@ mod matcher;
 mod replay;
 mod report;
 mod search;
+mod setup;
 mod shell;
 #[cfg(test)]
 mod tests;
@@ -24,6 +25,8 @@ use matcher::{Request, TextKind};
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 
 const USAGE: &str = "usage: code-index <command>
+  init                                   write a first .claude/code-index.toml for the current folder
+  setup                                  index the repo and wire the hooks into its Claude Code settings
   index [--file <path>] [--fetch]        build or refresh the index, also of linked repos; --fetch fetches the
                                          git ones again
   query [--project <name>] [--code] <text>   show what the hook would point to
@@ -67,6 +70,15 @@ fn flag(args: &[String], name: &str) -> Option<String> {
 
 fn run(command: &str, args: &[String]) -> Res<()> {
     match command {
+        "init" => setup::init(&std::env::current_dir()?),
+        "setup" => {
+            index(&[])?;
+            setup::hooks(&load()?)
+        }
+        "--version" | "version" => {
+            println!("code-index {}", env!("CARGO_PKG_VERSION"));
+            Ok(())
+        }
         "index" => index(args),
         "query" => query(args),
         "search" => search(args),
