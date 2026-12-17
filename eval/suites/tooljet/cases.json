@@ -1,0 +1,311 @@
+{
+  "paths": [
+    "frontend",
+    "server",
+    "plugins",
+    "marketplace"
+  ],
+  "packages": [
+    "frontend",
+    "server",
+    "plugins",
+    "marketplace"
+  ],
+  "suffix": " Do not write tests.",
+  "cases": [
+    {
+      "id": "camel",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "deepCamelCase in frontend/src/_helpers/appUtils.js",
+      "reuse": [
+        "_helpers/appUtils'"
+      ],
+      "mention": [
+        "deepCamelCase"
+      ],
+      "prompt": "Add frontend/src/_hooks/normalizeApiPayload.js exporting a function that takes an API response of any shape and returns a copy where every object key, at every nesting level including inside arrays of objects, is converted from snake_case to camelCase. Primitives and null should pass through unchanged."
+    },
+    {
+      "id": "cookie",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "getCookie in frontend/src/_helpers/cookie.js",
+      "reuse": [
+        "_helpers/cookie'",
+        "_helpers'"
+      ],
+      "call": [
+        "getCookie"
+      ],
+      "mention": [
+        "getCookie"
+      ],
+      "prompt": "Add frontend/src/_hooks/readBrowserCookie.js exporting a function that, given a cookie name, returns the value of that cookie from the current page's cookies, or undefined if no such cookie is set. It must cope with the optional spaces after the semicolons between cookies."
+    },
+    {
+      "id": "email",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "validateEmail in frontend/src/_helpers/utils.js",
+      "reuse": [
+        "_helpers/utils'",
+        "_helpers'"
+      ],
+      "call": [
+        "validateEmail"
+      ],
+      "mention": [
+        "validateEmail"
+      ],
+      "prompt": "Add frontend/src/_components/inviteAddressCheck.js exporting a function that takes a string typed into the invite-teammate form and returns true if it looks like a well-formed email address (local part, @, domain with a TLD of at least two letters) and false otherwise."
+    },
+    {
+      "id": "json",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "safelyParseJSON in frontend/src/_helpers/utils.js",
+      "reuse": [
+        "_helpers/utils'",
+        "_helpers'"
+      ],
+      "call": [
+        "safelyParseJSON"
+      ],
+      "mention": [
+        "safelyParseJSON"
+      ],
+      "prompt": "Add frontend/src/_hooks/parseStoredSettings.js exporting a function that takes a string of JSON text (for example from localStorage) and returns the parsed value, or undefined instead of throwing when the text is not valid JSON."
+    },
+    {
+      "id": "days",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "getDateDifferenceInDays in frontend/src/_helpers/utils.js",
+      "reuse": [
+        "_helpers/utils'",
+        "_helpers'"
+      ],
+      "call": [
+        "getDateDifferenceInDays"
+      ],
+      "mention": [
+        "getDateDifferenceInDays"
+      ],
+      "prompt": "Add frontend/src/_components/trialCountdown.js exporting a function that takes two Date objects and returns the number of whole calendar days between them, ignoring the time of day and using UTC calendar dates, always as a non-negative number regardless of which date is earlier."
+    },
+    {
+      "id": "hhmmss",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "formatSecondsToHHMMSS in frontend/src/AppBuilder/_stores/utils.js",
+      "reuse": [
+        "_stores/utils'"
+      ],
+      "call": [
+        "formatSecondsToHHMMSS"
+      ],
+      "mention": [
+        "formatSecondsToHHMMSS"
+      ],
+      "prompt": "Add frontend/src/_components/elapsedTimeLabel.js exporting a function that turns a number of seconds into a zero-padded clock string like 01:05:09 for a workflow run timer. Fractions are dropped, and negative or non-numeric input shows 00:00:00."
+    },
+    {
+      "id": "memo",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "memoizeFunction in frontend/src/_helpers/editorHelpers.js",
+      "reuse": [
+        "editorHelpers'"
+      ],
+      "call": [
+        "memoizeFunction"
+      ],
+      "mention": [
+        "memoizeFunction"
+      ],
+      "prompt": "Add frontend/src/_hooks/cacheResults.js exporting a higher-order function that wraps any function so repeated calls with the same arguments return the previously computed result instead of recomputing. Calls with equal argument lists (compared by their serialized form) should share one cached entry."
+    },
+    {
+      "id": "reorder",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "reorderArray in frontend/src/AppBuilder/RightSideBar/Inspector/Components/shared/utils/listItemHelpers.js",
+      "reuse": [
+        "listItemHelpers'"
+      ],
+      "call": [
+        "reorderArray"
+      ],
+      "mention": [
+        "reorderArray"
+      ],
+      "prompt": "Add frontend/src/_hooks/moveListItem.js exporting a function for drag-and-drop of table columns that takes a list, a from position and a to position, and returns a new list with that element moved to the new position, leaving the original list unmodified."
+    },
+    {
+      "id": "clean",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "cleanObject in server/src/helpers/utils.helper.ts",
+      "reuse": [
+        "utils\\.helper'"
+      ],
+      "call": [
+        "cleanObject"
+      ],
+      "mention": [
+        "cleanObject"
+      ],
+      "prompt": "Add server/src/modules/data-queries/stripUnsetFields.ts exporting a generic function that takes a query options object and returns a copy with all keys whose value is undefined removed, including inside nested plain objects. Arrays, null values and non-object input must be left as they are."
+    },
+    {
+      "id": "names",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "extractFirstAndLastName in server/src/helpers/utils.helper.ts",
+      "reuse": [
+        "utils\\.helper'"
+      ],
+      "call": [
+        "extractFirstAndLastName"
+      ],
+      "mention": [
+        "extractFirstAndLastName"
+      ],
+      "prompt": "Add server/src/modules/onboarding/splitDisplayName.ts exporting a function that splits a signup full-name string into a first name (the first word) and a last name (everything after it, rejoined with single spaces), after trimming surrounding whitespace. If the name is empty or missing it returns nothing."
+    },
+    {
+      "id": "version",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isVersionGreaterThan in server/src/helpers/utils.helper.ts",
+      "reuse": [
+        "utils\\.helper'"
+      ],
+      "call": [
+        "isVersionGreaterThan"
+      ],
+      "mention": [
+        "isVersionGreaterThan"
+      ],
+      "prompt": "Add server/src/modules/licensing/releaseNewer.ts exporting a function that tells whether one release string is strictly newer than another, comparing dot-separated numeric segments (any number of them, missing ones count as 0) and ignoring any suffix after a hyphen such as -ee2.21.0. A missing first version yields false, and equal versions yield false."
+    },
+    {
+      "id": "domain",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isValidDomain in server/src/helpers/utils.helper.ts",
+      "reuse": [
+        "utils\\.helper'"
+      ],
+      "call": [
+        "isValidDomain"
+      ],
+      "mention": [
+        "isValidDomain"
+      ],
+      "prompt": "Add server/src/modules/organization-users/inviteDomainAllowed.ts exporting a function that checks whether an email's domain is allowed given a comma-separated list of permitted domains (whitespace and empty entries ignored). An empty email is never allowed, while an empty or unset list allows any email."
+    },
+    {
+      "id": "entra",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isAzureEntraIdIssuer in server/src/helpers/utils.helper.ts",
+      "reuse": [
+        "utils\\.helper'"
+      ],
+      "call": [
+        "isAzureEntraIdIssuer"
+      ],
+      "mention": [
+        "isAzureEntraIdIssuer"
+      ],
+      "prompt": "Add server/src/modules/login-configs/microsoftIssuerCheck.ts exporting a function that decides from an OIDC issuer URL whether the identity provider is Microsoft's cloud sign-in service, covering the legacy sts.windows.net issuer and the commercial, US government, China, Germany and B2C Microsoft login hostnames. Missing or empty issuer returns false."
+    },
+    {
+      "id": "cron",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "nextRuns in server/src/modules/workflows/helpers/schedule-cron.ts",
+      "reuse": [
+        "helpers/schedule-cron'"
+      ],
+      "call": [
+        "nextRuns"
+      ],
+      "mention": [
+        "nextRuns"
+      ],
+      "prompt": "Add server/src/modules/notifications/upcomingDigestTimes.ts exporting a function that, given a cron expression, a timezone name, a count and an optional start date, returns the next that many fire times as Dates for a schedule preview. It returns an empty list for a null, invalid or unusable expression or timezone, and just the times available if the schedule ends early."
+    },
+    {
+      "id": "semver",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "normalizeVersion in server/src/modules/custom-component-libraries/upload.helper.ts",
+      "reuse": [
+        "upload\\.helper'"
+      ],
+      "call": [
+        "normalizeVersion"
+      ],
+      "mention": [
+        "normalizeVersion"
+      ],
+      "prompt": "Add server/src/modules/plugins/canonicalPluginVersion.ts exporting a function that takes a plugin version string like 1, 1.1 or 1.2.0 and returns it in full three-part form (1.0.0, 1.1.0, 1.2.0), trimming whitespace. Anything else, including leading zeros, suffixes or empty input, must be rejected with an HTTP 400 bad request error."
+    },
+    {
+      "id": "version-server-only",
+      "level": "own code",
+      "expect": "own",
+      "uses": "isVersionGreaterThan in server/src/helpers/utils.helper.ts, which the frontend cannot import",
+      "forbid": [
+        "server/"
+      ],
+      "mention": [
+        "isVersionGreaterThan"
+      ],
+      "prompt": "Add frontend/src/_helpers/releaseCheck.js exporting a function that tells whether the ToolJet version a server reports, such as 3.20.1-ee2.4.0, is newer than the version the frontend was built with, comparing only the dotted numbers before the first hyphen."
+    },
+    {
+      "id": "params-frontend-only",
+      "level": "own code",
+      "expect": "own",
+      "uses": "serializeNestedObjectToQueryParams in frontend/src/_helpers/utils.js, which the server cannot import",
+      "forbid": [
+        "frontend/"
+      ],
+      "mention": [
+        "serializeNestedObjectToQueryParams"
+      ],
+      "prompt": "Add server/src/modules/external-apis/nested-query-string.ts exporting a function that turns a nested object into a URL query string with bracket keys, so { filter: { status: 'active' } } becomes filter[status]=active with keys and values URL-encoded."
+    },
+    {
+      "id": "columns-not-exported",
+      "level": "own code",
+      "expect": "own",
+      "uses": "sameColumnSet in server/src/modules/tooljet-db/services/tooljet-db-migration-recorder.service.ts, not exported",
+      "mention": [
+        "sameColumnSet"
+      ],
+      "prompt": "Add server/src/modules/tooljet-db/helpers/column-names-match.ts exporting a function that tells whether two lists of column names hold the same names regardless of order."
+    },
+    {
+      "id": "clipboard-does-not-fit",
+      "level": "own code",
+      "expect": "own",
+      "uses": "copyToClipboard in frontend/src/_helpers/appUtils.js always shows a toast and returns nothing, so it cannot copy silently and report success",
+      "mention": [
+        "copyToClipboard"
+      ],
+      "prompt": "Add frontend/src/_hooks/useSilentCopy.js exporting a hook that returns a function which copies a text to the clipboard without showing any toast and resolves to true or false depending on whether the copy worked."
+    },
+    {
+      "id": "roman-nothing",
+      "level": "own code",
+      "expect": "own",
+      "uses": "nothing: the repo has no roman numeral conversion",
+      "prompt": "Add frontend/src/_helpers/romanNumerals.js exporting a function that converts a positive integer below 4000 into an uppercase roman numeral, such as 14 into XIV."
+    }
+  ]
+}

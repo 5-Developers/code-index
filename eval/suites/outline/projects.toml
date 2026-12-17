@@ -1,0 +1,4 @@
+[[project]]
+name = "outline"
+root = "."
+include = ["app/**", "server/**", "shared/**", "plugins/**"]

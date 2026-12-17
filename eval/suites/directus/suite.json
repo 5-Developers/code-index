@@ -1,0 +1,5 @@
+{
+  "repo": "https://github.com/directus/directus.git",
+  "commit": "d104ddba0400fdc4302f28071a8870dbb25a1ce6",
+  "shape": "monorepo with workspaces"
+}

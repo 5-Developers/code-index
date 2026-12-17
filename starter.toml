@@ -1,0 +1,157 @@
+# A starting config for code-index: copy it to .claude/code-index.toml in the repo to index and add the projects.
+# Nothing here is specific to one codebase. Add [concepts.domain] groups and [[domain]] modules for your own terms.
+#
+# [[project]]
+# name = "site"
+# root = "."            # the repo itself; for a monorepo, one [[project]] per package folder
+# include = ["src/**"]
+
+exclude = [
+  "**/__test__/**",
+  "**/__tests__/**",
+  "**/__mocks__/**",
+  "**/test/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*.stories.*",
+  "**/*.d.ts",
+  "**/generated/**",
+  "**/migrations/**",
+]
+
+# A platform fingerprint only counts for an indexed symbol this short (a fingerprint may set its own max_lines).
+platform_max_lines = 20
+
+# Names a framework dictates: two files declaring one says nothing about shared code.
+ignore_names = [
+  "generateMetadata", "generateStaticParams", "generateViewport", "Page", "Layout", "Loading", "NotFound",
+  "GET", "POST", "PUT", "PATCH", "DELETE", "middleware", "handler",
+]
+
+# Words that mean the same thing in a name: prettyAmount and formatCurrency share format + currency.
+[concepts.generic]
+format = ["format", "formatted", "formatter", "pretty", "prettify", "render", "display", "show", "humanize"]
+currency = ["currency", "amount", "money", "price", "cost"]
+parse = ["parse", "parser", "read", "decode", "deserialize"]
+validate = ["validate", "validator", "check", "verify", "valid", "invalid"]
+date = ["date", "day", "datetime", "timestamp", "weekday"]
+time = ["time", "hour", "minute", "clock"]
+duration = ["duration", "elapsed", "countdown", "remaining"]
+convert = ["convert", "transform", "normalize", "normalise"]
+calculate = ["calculate", "calc", "compute", "sum", "total"]
+round = ["round", "rounding", "ceil", "floor", "truncate", "precision"]
+percent = ["percent", "percentage", "ratio", "share", "fraction"]
+slug = ["slug", "slugify", "kebab", "urlify"]
+case = ["capitalize", "capitalise", "camel", "pascal", "snake", "uppercase", "lowercase", "titlecase"]
+debounce = ["debounce", "debounced", "throttle", "throttled"]
+retry = ["retry", "backoff", "attempt"]
+chunk = ["chunk", "batch", "partition", "paginate"]
+group = ["group", "bucket", "aggregate"]
+unique = ["unique", "uniq", "dedupe", "deduplicate", "distinct"]
+sort = ["sort", "order", "rank", "compare"]
+distance = ["distance", "haversine", "km", "kilometer", "kilometre", "radius"]
+phone = ["phone", "msisdn", "e164"]
+email = ["email", "mail"]
+name = ["name", "fullname", "initials", "firstname", "lastname"]
+address = ["address", "street", "postal", "zip", "city"]
+locale = ["locale", "language", "lang", "i18n", "translate", "translation"]
+timezone = ["timezone", "tz", "utc", "offset"]
+error = ["error", "exception", "failure"]
+sleep = ["sleep", "delay", "wait"]
+truncate_text = ["ellipsis", "excerpt", "shorten", "clip"]
+storage = ["storage", "persist", "cache", "cached"]
+url = ["url", "href", "link", "query", "querystring", "param"]
+image = ["image", "img", "photo", "thumbnail", "picture"]
+copy = ["clipboard", "copy"]
+random = ["random", "uuid", "nanoid", "shuffle"]
+plural = ["plural", "pluralize", "singular"]
+
+# Platform APIs used in a telling way. `hints` are plain substrings checked before the pattern; `search` lists
+# substrings that show a grep is after this API.
+[[fingerprint]]
+name = "Intl.NumberFormat{style:currency}"
+search = ["style: 'currency'", "style: \"currency\"", "style: .currency"]
+hints = ["Intl.NumberFormat"]
+pattern = '''Intl\.NumberFormat\((?s:.{0,300}?)style:\s*['"]currency'''
+
+[[fingerprint]]
+name = "toLocaleString{style:currency}"
+hints = ["toLocaleString"]
+pattern = '''toLocaleString\((?s:.{0,300}?)style:\s*['"]currency'''
+
+[[fingerprint]]
+name = "Intl.NumberFormat{style:percent}"
+hints = ["percent"]
+pattern = '''(?:Intl\.NumberFormat|toLocaleString)\((?s:.{0,300}?)style:\s*['"]percent'''
+
+[[fingerprint]]
+name = "Intl.NumberFormat"
+search = ["NumberFormat"]
+hints = ["Intl.NumberFormat"]
+pattern = '''Intl\.NumberFormat\('''
+
+[[fingerprint]]
+name = "Intl.DateTimeFormat"
+search = ["DateTimeFormat", "toLocaleDateString", "toLocaleTimeString", "en-CA"]
+hints = ["Intl.DateTimeFormat", "toLocaleDateString", "toLocaleTimeString"]
+pattern = '''Intl\.DateTimeFormat\(|\.toLocale(?:Date|Time)String\('''
+
+[[fingerprint]]
+name = "Intl.RelativeTimeFormat"
+search = ["RelativeTimeFormat", "formatDistance"]
+hints = ["RelativeTimeFormat", "fromNow", "formatDistance"]
+pattern = '''Intl\.RelativeTimeFormat\(|\.fromNow\(|formatDistance(?:ToNow|Strict)?\('''
+
+[[fingerprint]]
+name = "date-library format()"
+hints = ["format(", "toFormat("]
+pattern = '''(?:moment|dayjs)(?:\.\w+)?\([^)]*\)(?:\.\w+\([^)]*\)){0,3}\.format\(|\bformat\(\s*[\w.()]+,\s*['"][^'"]*(?:yy|MM|dd|HH)|\.toFormat\('''
+
+[[fingerprint]]
+name = "slug regex"
+search = ["NFD", "u0300"]
+hints = ["normalize(", "replace("]
+pattern = '''normalize\(['"]NFK?D['"]\)|(?i:replace\(/\[\^a-z0-9[^\]]*\]\+?/g)'''
+
+[[fingerprint]]
+name = "case conversion"
+hints = ["toUpperCase", "replace("]
+max_lines = 6
+pattern = '''charAt\(0\)\.toUpperCase\(\)|replace\(/\(\[a-z[^/]*\)\(\[A-Z\]\)/g|replace\(/\[-_\\s\]\+\(\.\)'''
+
+[[fingerprint]]
+name = "debounce/throttle timer"
+search = ["clearTimeout"]
+hints = ["clearTimeout"]
+pattern = '''clearTimeout\((?s:.{0,200}?)setTimeout\('''
+
+[[fingerprint]]
+name = "sleep promise"
+search = ["setTimeout(resolve", "setTimeout(r"]
+hints = ["setTimeout"]
+max_lines = 3
+pattern = '''new Promise(?:<\w+>)?\(\s*\(?\s*\w+\s*\)?\s*=>\s*setTimeout\('''
+
+[[fingerprint]]
+name = "haversine distance"
+search = ["atan2", "haversine"]
+hints = ["Math.atan2"]
+pattern = '''Math\.sin\((?s:.{0,400}?)Math\.atan2\('''
+
+[[fingerprint]]
+name = "round to decimals"
+search = ["toFixed", "Math.round"]
+hints = ["Math.round"]
+max_lines = 5
+pattern = '''Math\.round\([^)]{0,60}\*\s*100\)\s*/\s*100'''
+
+[[fingerprint]]
+name = "email regex"
+hints = ["@"]
+pattern = '''/\^?\[\^\\s@\]\+@|\[\\w.+-\]\+@'''
+
+[[fingerprint]]
+name = "clipboard write"
+search = ["clipboard"]
+hints = ["clipboard", "Clipboard"]
+pattern = '''navigator\.clipboard\.writeText\(|Clipboard\.setStringAsync\('''

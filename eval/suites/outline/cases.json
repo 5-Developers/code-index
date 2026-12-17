@@ -1,0 +1,261 @@
+{
+  "paths": [
+    "app",
+    "server",
+    "shared",
+    "plugins"
+  ],
+  "packages": [],
+  "suffix": " Do not write tests.",
+  "cases": [
+    {
+      "id": "bytes",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "bytesToHumanReadable in shared/utils/files.ts",
+      "reuse": [
+        "shared/utils/files'"
+      ],
+      "mention": [
+        "bytesToHumanReadable"
+      ],
+      "prompt": "Add app/components/attachmentSizeLabel.ts exporting a function that takes an attachment's size as a number of bytes (possibly missing) and returns a short label for a file list, like \"1.5 MB\" or \"340 Bytes\". Missing or zero sizes should show \"0 Bytes\", values should be rounded to at most two decimals without trailing zeros, and the unit base should match what the user's operating system file manager shows."
+    },
+    {
+      "id": "roman",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "toRoman in shared/utils/counters.ts",
+      "reuse": [
+        "utils/counters'"
+      ],
+      "mention": [
+        "toRoman"
+      ],
+      "prompt": "Add app/components/outlineMarker.ts exporting a function that takes a 1-based section position and returns the lowercase roman numeral label used for top-level list markers in an outline, e.g. 4 gives \"iv\" and 14 gives \"xiv\"."
+    },
+    {
+      "id": "email",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "parseEmail in shared/utils/email.ts",
+      "reuse": [
+        "utils/email'"
+      ],
+      "mention": [
+        "parseEmail"
+      ],
+      "prompt": "Add server/commands/inviteDomainCheck.ts exporting a function that takes an invitee's email address and reports whether it belongs to a given list of allowed company domains. Comparison should be case-insensitive, and an address without an @ part should cause an \"Invalid email address\" error to be thrown."
+    },
+    {
+      "id": "timelimit",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "withinTimeLimit in shared/utils/timers.ts",
+      "reuse": [
+        "utils/timers'"
+      ],
+      "mention": [
+        "withinTimeLimit"
+      ],
+      "prompt": "Add server/utils/slowLookup.ts exporting an async function that calls a supplied async link-preview fetcher but gives up after a given number of milliseconds, resolving to a supplied default value instead and invoking an optional callback so the slowness can be logged. If the fetcher itself fails before the deadline, that error must still be thrown to the caller, and a late result must be ignored."
+    },
+    {
+      "id": "natural",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "naturalSortBy in shared/utils/naturalSort.ts",
+      "reuse": [
+        "utils/naturalSort'"
+      ],
+      "mention": [
+        "naturalSort"
+      ],
+      "prompt": "Add app/components/sortDocumentTitles.ts exporting a function that returns a sorted copy of a list of documents by title (or any text field chosen by the caller) so that \"Chapter 2\" comes before \"Chapter 10\", accents and leading emoji are ignored, and documents with blank titles go to the end. It should support ascending or descending order and an optional case-sensitive mode, and must never modify the input array."
+    },
+    {
+      "id": "flatten",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "flattenTree in shared/utils/tree.ts",
+      "reuse": [
+        "utils/tree'"
+      ],
+      "mention": [
+        "flattenTree"
+      ],
+      "prompt": "Add app/hooks/useAllSectionNodes.ts exporting a function that takes the top node of a collection's sidebar tree (which may be null or undefined) and returns a plain array containing that node followed by every nested child, each parent listed before its own children, in the order they appear in the tree. When there is no top node it should return an empty array."
+    },
+    {
+      "id": "rtl",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isRTL in shared/utils/rtl.ts",
+      "reuse": [
+        "utils/rtl'"
+      ],
+      "mention": [
+        "isRTL"
+      ],
+      "prompt": "Add app/components/textDirection.ts exporting a function that takes a snippet of text and returns the CSS direction (\"rtl\" or \"ltr\") to render it with, based on whether the text starts in a right-to-left script such as Arabic or Hebrew, ignoring leading digits and punctuation. Empty text should be \"ltr\"."
+    },
+    {
+      "id": "modkey",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isModKey in shared/utils/keyboard.ts",
+      "reuse": [
+        "shared/utils/keyboard'"
+      ],
+      "mention": [
+        "isModKey"
+      ],
+      "prompt": "Add app/components/shortcutMatches.ts exporting a function that takes a keyboard or mouse event and a single character and returns true when that character was pressed together with the platform's primary command key (Cmd on Mac, Ctrl elsewhere), so it can be used for custom shortcuts and click-to-open-in-new-tab handling."
+    },
+    {
+      "id": "consttime",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "safeEqual in server/utils/crypto.ts",
+      "reuse": [
+        "utils/crypto'"
+      ],
+      "mention": [
+        "safeEqual"
+      ],
+      "prompt": "Add server/middlewares/verifyWebhookSecret.ts exporting a Koa middleware that compares the request's X-Webhook-Secret header against a configured secret and responds 401 when they differ, in a way that does not leak information through response timing. A missing header or missing configured secret must always be rejected."
+    },
+    {
+      "id": "ip",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "normalizeIp in server/utils/ip.ts",
+      "reuse": [
+        "from '(@server|\\.\\.)/utils/ip'"
+      ],
+      "mention": [
+        "normalizeIp"
+      ],
+      "prompt": "Add server/middlewares/clientAddress.ts exporting a Koa middleware that stores the caller's cleaned-up network address on ctx.state.clientAddress. It should cope with proxies that send a comma-separated forwarding chain, addresses prefixed as IPv4-in-IPv6, or addresses with an interface suffix after a percent sign, and store null when the result is not a valid address."
+    },
+    {
+      "id": "decode",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "decodeURIComponentSafe in app/utils/urls.ts",
+      "reuse": [
+        "from '(~|\\.\\.)/utils/urls'"
+      ],
+      "mention": [
+        "decodeURIComponentSafe"
+      ],
+      "prompt": "Add app/hooks/useHeadingFromHash.ts exporting a hook that reads the current location hash, removes the leading #, and returns the human-readable text it encodes. Malformed percent sequences like a stray \"%\" or \"%zz\" in the URL must not crash it; the raw text should come back in that case, and an empty hash gives an empty string."
+    },
+    {
+      "id": "dataurl",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "dataUrlToBlob in shared/utils/files.ts",
+      "reuse": [
+        "shared/utils/files'"
+      ],
+      "mention": [
+        "dataUrlToBlob",
+        "dataUrlToFile"
+      ],
+      "prompt": "Add app/components/exportCanvasImage.ts exporting a function that takes an inline \"data:\" image string (either base64 or percent-encoded text such as SVG) and turns it into a downloadable binary file object carrying the declared content type, defaulting to image/png if none is given. Strings that don't start with \"data:\" or have no comma separator should throw an \"Invalid data URL\" error."
+    },
+    {
+      "id": "emoji",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "splitLeadingEmoji in shared/utils/parseTitle.ts",
+      "reuse": [
+        "utils/parseTitle'"
+      ],
+      "mention": [
+        "splitLeadingEmoji",
+        "parseTitle"
+      ],
+      "prompt": "Add server/commands/importTitleParser.ts exporting a function that takes an imported page title like \"🚀 Launch plan\" and returns the icon and the plain title separately: the emoji at the very start (if any) and the remaining text with surrounding whitespace trimmed. If the title doesn't begin with an emoji, no icon is returned and the title is left unchanged."
+    },
+    {
+      "id": "shallow",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "shallowEqual in shared/utils/shallowEqual.ts",
+      "reuse": [
+        "utils/shallowEqual'"
+      ],
+      "mention": [
+        "shallowEqual"
+      ],
+      "prompt": "Add app/hooks/useStableList.ts exporting a hook that accepts an array and returns the previously returned array instance whenever the new one has the same items in the same order (compared by identity, not deep equality), so memoized child components don't re-render. Arrays of different length or with any differing item should be adopted as the new value."
+    },
+    {
+      "id": "argv",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "getArg in server/utils/args.ts",
+      "reuse": [
+        "utils/args'"
+      ],
+      "mention": [
+        "getArg"
+      ],
+      "prompt": "Add server/scripts/parseBackfillOptions.ts exporting a function that reads options for a maintenance script from the process's command-line arguments: a team id given as --team=<id> or -t=<id>, and a --dry-run flag that counts as \"true\" when given without a value. Options that are absent should be undefined, and a repeated option should have its values combined into one comma-separated string."
+    },
+    {
+      "id": "idb-not-exported",
+      "level": "own code",
+      "expect": "own",
+      "uses": "promisifyRequest in app/stores/base/StorePersistence.ts and requestToPromise in app/utils/multiplayer/IndexeddbPersistence.ts, neither exported",
+      "mention": [
+        "promisifyRequest",
+        "requestToPromise"
+      ],
+      "prompt": "Add app/utils/readCachedValue.ts exporting an async function that, given an open IDBDatabase, a store name and a key, returns the value stored under that key, or undefined when there is none."
+    },
+    {
+      "id": "page-not-exported",
+      "level": "own code",
+      "expect": "own",
+      "uses": "paginateText in server/mcp/tools/fetch.ts, not exported",
+      "mention": [
+        "paginateText"
+      ],
+      "prompt": "Add server/utils/textPage.ts exporting a function that returns one page of a long text given a start offset and a maximum length, ending the page after a line break where possible, and saying where the next page starts when text remains."
+    },
+    {
+      "id": "hue-does-not-fit",
+      "level": "own code",
+      "expect": "own",
+      "uses": "stringToColor in shared/utils/color.ts picks from a fixed palette, so it cannot give an hsl() with a chosen saturation",
+      "mention": [
+        "stringToColor"
+      ],
+      "prompt": "Add app/components/avatarHue.ts exporting a function that derives a stable colour for a user from their id, as an hsl() string whose hue comes from the id and whose saturation and lightness are passed in, so the same user keeps the same hue in the light and the dark theme."
+    },
+    {
+      "id": "filename-server-only",
+      "level": "own code",
+      "expect": "own",
+      "uses": "serializeFilename in server/utils/fs.ts, which the browser app cannot import",
+      "forbid": [
+        "@server/",
+        "/server/"
+      ],
+      "mention": [
+        "serializeFilename"
+      ],
+      "prompt": "Add app/utils/exportFileName.ts exporting a function that makes a document title safe to use as a file name inside a ZIP that will be unpacked on Windows: the characters Windows does not allow, and trailing dots and spaces, are percent-encoded."
+    },
+    {
+      "id": "ordinal-nothing",
+      "level": "own code",
+      "expect": "own",
+      "uses": "nothing: the repo has no ordinal formatting",
+      "prompt": "Add shared/utils/ordinal.ts exporting a function that turns a positive integer into its English ordinal, such as 1st, 2nd, 3rd, 11th and 22nd."
+    }
+  ]
+}

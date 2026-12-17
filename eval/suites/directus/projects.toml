@@ -1,0 +1,230 @@
+# The workspace packages of Directus, with the imports each package.json declares.
+
+[[project]]
+name = "api"
+root = "api"
+include = ["src/**"]
+package = "@directus/api"
+imports = ["ai", "app", "constants", "env", "errors", "extensions", "extensions-registry", "format-title", "memory", "pressure", "schema", "specs", "storage", "storage-driver-azure", "storage-driver-cloudinary", "storage-driver-gcs", "storage-driver-local", "storage-driver-s3", "storage-driver-supabase", "system-data", "utils", "validation", "schema-builder", "types"]
+
+[[project]]
+name = "app"
+root = "app"
+include = ["src/**"]
+package = "@directus/app"
+imports = ["ai", "composables", "constants", "errors", "extensions", "extensions-registry", "extensions-sdk", "format-title", "sdk", "stores", "system-data", "themes", "types", "utils", "validation", "visual-editing"]
+
+[[project]]
+name = "sdk"
+root = "sdk"
+include = ["src/**"]
+package = "@directus/sdk"
+imports = ["system-data"]
+
+[[project]]
+name = "ai"
+root = "packages/ai"
+include = ["src/**"]
+package = "@directus/ai"
+
+[[project]]
+name = "cli"
+root = "packages/cli"
+include = ["src/**"]
+package = "@directus/cli"
+imports = ["sdk", "system-data", "types"]
+
+[[project]]
+name = "composables"
+root = "packages/composables"
+include = ["src/**"]
+package = "@directus/composables"
+imports = ["constants", "utils", "sdk", "types"]
+
+[[project]]
+name = "constants"
+root = "packages/constants"
+include = ["src/**"]
+package = "@directus/constants"
+
+[[project]]
+name = "env"
+root = "packages/env"
+include = ["src/**"]
+package = "@directus/env"
+imports = ["constants", "utils"]
+
+[[project]]
+name = "errors"
+root = "packages/errors"
+include = ["src/**"]
+package = "@directus/errors"
+imports = ["types"]
+
+[[project]]
+name = "extensions-registry"
+root = "packages/extensions-registry"
+include = ["src/**"]
+package = "@directus/extensions-registry"
+imports = ["constants", "errors", "types"]
+
+[[project]]
+name = "extensions-sdk"
+root = "packages/extensions-sdk"
+include = ["src/**"]
+package = "@directus/extensions-sdk"
+imports = ["composables", "constants", "extensions", "themes", "types", "utils"]
+
+[[project]]
+name = "extensions"
+root = "packages/extensions"
+include = ["src/**"]
+package = "@directus/extensions"
+imports = ["constants", "types", "utils"]
+
+[[project]]
+name = "format-title"
+root = "packages/format-title"
+include = ["src/**"]
+package = "@directus/format-title"
+
+[[project]]
+name = "memory"
+root = "packages/memory"
+include = ["src/**"]
+package = "@directus/memory"
+imports = ["errors", "utils"]
+
+[[project]]
+name = "pressure"
+root = "packages/pressure"
+include = ["src/**"]
+package = "@directus/pressure"
+imports = ["utils"]
+
+[[project]]
+name = "release-notes-generator"
+root = "packages/release-notes-generator"
+include = ["src/**"]
+package = "@directus/release-notes-generator"
+
+[[project]]
+name = "schema-builder"
+root = "packages/schema-builder"
+include = ["src/**"]
+package = "@directus/schema-builder"
+imports = ["types"]
+
+[[project]]
+name = "schema"
+root = "packages/schema"
+include = ["src/**"]
+package = "@directus/schema"
+
+[[project]]
+name = "specs"
+root = "packages/specs"
+include = ["src/**"]
+package = "@directus/specs"
+
+[[project]]
+name = "storage-driver-azure"
+root = "packages/storage-driver-azure"
+include = ["src/**"]
+package = "@directus/storage-driver-azure"
+imports = ["storage", "utils", "types"]
+
+[[project]]
+name = "storage-driver-cloudinary"
+root = "packages/storage-driver-cloudinary"
+include = ["src/**"]
+package = "@directus/storage-driver-cloudinary"
+imports = ["storage", "utils", "types"]
+
+[[project]]
+name = "storage-driver-gcs"
+root = "packages/storage-driver-gcs"
+include = ["src/**"]
+package = "@directus/storage-driver-gcs"
+imports = ["constants", "storage", "utils", "types"]
+
+[[project]]
+name = "storage-driver-local"
+root = "packages/storage-driver-local"
+include = ["src/**"]
+package = "@directus/storage-driver-local"
+imports = ["storage", "types"]
+
+[[project]]
+name = "storage-driver-s3"
+root = "packages/storage-driver-s3"
+include = ["src/**"]
+package = "@directus/storage-driver-s3"
+imports = ["storage", "utils", "types"]
+
+[[project]]
+name = "storage-driver-supabase"
+root = "packages/storage-driver-supabase"
+include = ["src/**"]
+package = "@directus/storage-driver-supabase"
+imports = ["constants", "storage", "utils", "types"]
+
+[[project]]
+name = "storage"
+root = "packages/storage"
+include = ["src/**"]
+package = "@directus/storage"
+imports = ["types"]
+
+[[project]]
+name = "stores"
+root = "packages/stores"
+include = ["src/**"]
+package = "@directus/stores"
+
+[[project]]
+name = "system-data"
+root = "packages/system-data"
+include = ["src/**"]
+package = "@directus/system-data"
+
+[[project]]
+name = "themes"
+root = "packages/themes"
+include = ["src/**"]
+package = "@directus/themes"
+imports = ["utils", "types"]
+
+[[project]]
+name = "types"
+root = "packages/types"
+include = ["src/**"]
+package = "@directus/types"
+imports = ["ai", "constants", "schema"]
+
+[[project]]
+name = "update-check"
+root = "packages/update-check"
+include = ["src/**"]
+package = "@directus/update-check"
+
+[[project]]
+name = "utils"
+root = "packages/utils"
+include = ["shared/**", "node/**", "browser/**"]
+package = "@directus/utils"
+imports = ["constants", "system-data", "schema-builder", "types", "errors"]
+
+[[project]]
+name = "validation"
+root = "packages/validation"
+include = ["src/**"]
+package = "@directus/validation"
+imports = ["errors", "utils", "types"]
+
+[[project]]
+name = "visual-editing"
+root = "packages/visual-editing"
+include = ["src/**"]
+package = "@directus/visual-editing"
+imports = ["types", "utils"]

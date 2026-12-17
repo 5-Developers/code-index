@@ -1,0 +1,24 @@
+# ToolJet's packages each have their own package.json and share no code through a workspace.
+
+[[project]]
+name = "frontend"
+root = "frontend"
+include = ["src/**"]
+
+[[project]]
+name = "server"
+root = "server"
+include = ["src/**"]
+exclude = ["src/migrations/**"]
+
+[[project]]
+name = "plugins"
+root = "plugins"
+include = ["packages/**"]
+exclude = ["**/dist/**", "**/node_modules/**"]
+
+[[project]]
+name = "marketplace"
+root = "marketplace"
+include = ["plugins/**"]
+exclude = ["**/dist/**", "**/node_modules/**"]

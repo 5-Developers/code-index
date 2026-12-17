@@ -1,0 +1,5 @@
+{
+  "repo": "https://github.com/ToolJet/ToolJet.git",
+  "commit": "62ca4eb4df2335f8cfd2db4bb8237c30edc8941e",
+  "shape": "monorepo without workspaces"
+}

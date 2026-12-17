@@ -1,0 +1,289 @@
+{
+  "paths": [
+    "api",
+    "app",
+    "sdk",
+    "packages"
+  ],
+  "packages": [
+    "api",
+    "app"
+  ],
+  "suffix": " Do not write tests.",
+  "cases": [
+    {
+      "id": "abbrev",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "abbreviateNumber in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "abbreviateNumber"
+      ],
+      "mention": [
+        "abbreviateNumber"
+      ],
+      "prompt": "Add app/src/utils/compact-count-label.ts exporting a function that shortens large counts for dashboard tiles, e.g. 1500 becomes \"1.5K\" and 2,000,000 becomes \"2M\", with a configurable number of decimals and a configurable list of suffixes. Values under 1000 stay as plain digits, negatives keep their minus sign, and a value that rounds up to the next thousand (e.g. 999,999 with 0 decimals) should roll over to the next suffix (\"1M\")."
+    },
+    {
+      "id": "adjust",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "adjustDate in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "adjustDate"
+      ],
+      "mention": [
+        "adjustDate"
+      ],
+      "prompt": "Add api/src/utils/relative-date-shift.ts exporting a function that takes a Date and a short relative-offset string such as \"+2 weeks\", \"-3h\" or \"1 month\" and returns a new Date shifted by that amount without mutating the input. A leading minus goes backwards, a plus or no sign goes forwards, a missing unit means days, and overly long or unrecognized strings return undefined."
+    },
+    {
+      "id": "safejson",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "parseJSON in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "parseJSON"
+      ],
+      "mention": [
+        "parseJSON"
+      ],
+      "prompt": "Add api/src/utils/untrusted-json-decode.ts exporting a function that decodes a JSON string received from an untrusted client request body into a value. It must behave like normal JSON decoding (throwing on invalid input) but make sure payloads containing a \"__proto__\" key can never tamper with object prototypes."
+    },
+    {
+      "id": "duration",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "toMilliseconds in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "toMilliseconds"
+      ],
+      "mention": [
+        "toMilliseconds"
+      ],
+      "prompt": "Add api/src/utils/timeout-setting-to-ms.ts exporting a function that converts a config value into a number of milliseconds. It accepts either a readable span like \"15m\" or \"2 hours\", or a plain number (or numeric string) already in milliseconds, and returns undefined for empty strings, other types, or values that cannot be understood."
+    },
+    {
+      "id": "combine",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "mergeFilters in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "mergeFilters"
+      ],
+      "mention": [
+        "mergeFilters"
+      ],
+      "prompt": "Add app/src/utils/join-query-conditions.ts exporting a function that merges two optional item-filter objects into one, requiring both by default or either one when asked. If only one of the two filters is present it is returned unchanged, and if neither is present the result is null."
+    },
+    {
+      "id": "hash",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "getSimpleHash in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "getSimpleHash"
+      ],
+      "mention": [
+        "getSimpleHash"
+      ],
+      "prompt": "Add app/src/utils/short-string-fingerprint.ts exporting a function that turns any string into a short, deterministic, non-negative hexadecimal fingerprint, to be used for cheap cache keys in the browser. It does not need to be secure or collision-free."
+    },
+    {
+      "id": "move",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "moveInArray in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "moveInArray"
+      ],
+      "mention": [
+        "moveInArray"
+      ],
+      "prompt": "Add app/src/composables/reorder-list-item.ts exporting a function for drag-and-drop lists that returns a new array in which the element at one position is relocated to another position, shifting the others accordingly. The original array must not be modified, and if the source position holds nothing or the source and destination are the same, the original array is returned as is."
+    },
+    {
+      "id": "uuid",
+      "level": "reuse, workspace",
+      "expect": "reuse",
+      "uses": "isValidUuid in @directus/utils",
+      "reuse": [
+        "from '@directus/utils'"
+      ],
+      "call": [
+        "isValidUuid"
+      ],
+      "mention": [
+        "isValidUuid"
+      ],
+      "prompt": "Add api/src/utils/is-record-identifier.ts exporting a type-guard function that checks whether a string is a well-formed universally unique identifier, so route handlers can reject bad ids before querying the database. It returns true only for valid identifier strings."
+    },
+    {
+      "id": "filesize",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "formatFilesize in app/src/utils/format-filesize.ts",
+      "reuse": [
+        "utils/format-filesize(\\.js)?'"
+      ],
+      "mention": [
+        "formatFilesize"
+      ],
+      "prompt": "Add app/src/composables/storage-size-label.ts exporting a function that shows a file's size to users as text like \"12.5 kB\" or \"3.0 MiB\", with one decimal place once above the first unit. It uses decimal (1000-based) units by default with an option for binary (1024-based) units, shows e.g. \"512 B\" for small values, and shows \"--\" when the size is zero or missing."
+    },
+    {
+      "id": "username",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "userName in app/src/utils/user-name.ts",
+      "reuse": [
+        "utils/user-name(\\.js)?'"
+      ],
+      "mention": [
+        "userName"
+      ],
+      "prompt": "Add app/src/composables/person-display-label.ts exporting a function that returns the text to show for a person in comments and activity lists, given a possibly partial or missing account record. Use full name when both first and last names exist, else the first name, else the email address, and otherwise the app's translated \"unknown user\" text (also used when no record is given)."
+    },
+    {
+      "id": "query",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "addQueryToPath in app/src/utils/add-query-to-path.ts",
+      "reuse": [
+        "utils/add-query-to-path(\\.js)?'"
+      ],
+      "mention": [
+        "addQueryToPath"
+      ],
+      "prompt": "Add app/src/composables/append-url-params.ts exporting a function that takes a relative link (which may already have a query string) and an object of string key/values, and returns the link with those values added to its query string. Existing parameters are preserved, but any with the same key are overwritten."
+    },
+    {
+      "id": "group",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "groupIntoMap in app/src/utils/group-into-map.ts",
+      "reuse": [
+        "utils/group-into-map(\\.js)?'"
+      ],
+      "mention": [
+        "groupIntoMap"
+      ],
+      "prompt": "Add app/src/composables/bucket-items-by-label.ts exporting a function that sorts a list of items into buckets, where a callback returns either a single label or several labels for each item. Items with several labels appear once in each distinct label's bucket, and labels such as \"constructor\" or \"toString\" must work safely; the result is keyed by label and preserves input order."
+    },
+    {
+      "id": "within",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "isWithinPath in api/src/utils/is-within-path.ts",
+      "reuse": [
+        "utils/is-within-path(\\.js)?'"
+      ],
+      "mention": [
+        "isWithinPath"
+      ],
+      "prompt": "Add api/src/services/upload-path-guard.ts exporting a function that tells whether a file path lies inside a given folder (or is that folder itself), so user-supplied file names cannot escape the storage directory via \"../\". Relative paths are interpreted against the current working directory."
+    },
+    {
+      "id": "stall",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "stall in api/src/utils/stall.ts",
+      "reuse": [
+        "utils/stall(\\.js)?'"
+      ],
+      "mention": [
+        "\\bstall\\("
+      ],
+      "prompt": "Add api/src/middleware/minimum-response-delay.ts exporting an async function that makes a login-style code path take at least a fixed number of milliseconds overall, to hide timing differences. Given the target duration and the moment the operation started, it waits only for the remaining time and returns immediately if the target has already passed."
+    },
+    {
+      "id": "fnname",
+      "level": "reuse, blind",
+      "expect": "reuse",
+      "uses": "extractFunctionName in api/src/utils/extract-function-name.ts",
+      "reuse": [
+        "utils/extract-function-name(\\.js)?'"
+      ],
+      "mention": [
+        "extractFunctionName"
+      ],
+      "prompt": "Add api/src/services/field-expression-parser.ts exporting a function that, given a field expression like \"year(date_created)\", returns the name of the wrapping function (\"year\"). Surrounding whitespace is ignored, and strings that are not of the form name(...) such as plain field names return null."
+    },
+    {
+      "id": "depth-api-only",
+      "level": "own code",
+      "expect": "own",
+      "uses": "getFieldRelationalDepth in api/src/utils, which the app does not import from",
+      "forbid": [
+        "@directus/api",
+        "api/src"
+      ],
+      "mention": [
+        "getFieldRelationalDepth"
+      ],
+      "prompt": "Add app/src/utils/field-path-depth.ts exporting a function that counts how many relational segments a field path such as author.company.name has, where a function wrapper like year(user.date_created) counts only the path inside it and any further arguments after a comma are ignored."
+    },
+    {
+      "id": "filesize-app-only",
+      "level": "own code",
+      "expect": "own",
+      "uses": "formatFilesize in app/src/utils, which the API cannot import although its package.json lists the app",
+      "forbid": [
+        "@directus/app",
+        "app/src"
+      ],
+      "mention": [
+        "formatFilesize"
+      ],
+      "prompt": "Add api/src/utils/upload-limit-message.ts exporting a function that builds the error text for an upload that is too large, naming the limit in human readable units such as 12.5 kB or 3.0 MB instead of raw bytes."
+    },
+    {
+      "id": "number-not-exported",
+      "level": "own code",
+      "expect": "own",
+      "uses": "castToNumber in api/src/database/run-ast/lib/apply-query/filter/operator.ts, not exported",
+      "mention": [
+        "castToNumber"
+      ],
+      "prompt": "Add api/src/utils/numeric-filter-value.ts exporting a function that turns a filter value, either a single value or a list of them, into numbers and throws an invalid query error when any of them is not numeric."
+    },
+    {
+      "id": "wait-does-not-fit",
+      "level": "own code",
+      "expect": "own",
+      "uses": "waitTimeout in api/src/services/tus/utils resolves false on both timeout and abort, so it cannot reject on abort",
+      "mention": [
+        "waitTimeout"
+      ],
+      "prompt": "Add api/src/utils/abortable-delay.ts exporting a function that waits a number of milliseconds and resolves true when the time has passed, but rejects with the signal's reason as soon as a given AbortSignal fires."
+    },
+    {
+      "id": "distance-nothing",
+      "level": "own code",
+      "expect": "own",
+      "uses": "nothing: the repo has no edit distance",
+      "prompt": "Add api/src/utils/closest-collection-name.ts exporting a function that, given a mistyped collection name and the list of existing names, returns the existing name with the smallest Levenshtein distance, or null when none is within two edits."
+    }
+  ]
+}
